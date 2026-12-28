@@ -1,0 +1,26 @@
+[
+  {
+    "id": "USER001",
+    "name": "Mithun NB",
+    "email": "mithun@example.com",
+    "mobile": "9876543210",
+    "password": "$2b$10$mOEwYRY08WsBZbFyiUghzOkH9EQXRZcA6vDzMTgc1h19lgqvjrVjW",
+    "role": "user"
+  },
+  {
+    "id": "USER002",
+    "name": "Mithun N.B",
+    "email": "mithunnb078@gmail.com",
+    "mobile": "1234567890",
+    "password": "$2b$10$eZmdlGe9ThevTNC2FHBs6ex/GJ2as1pmLmi.6pFQWsBCy.rE6cV3.",
+    "role": "user"
+  },
+  {
+    "id": "USER003",
+    "name": "Mithun N.B",
+    "email": "mithunnb508@gmail.com",
+    "mobile": "7418720127",
+    "password": "$2b$10$K4xIJSAKJ2XVIniPcP1FTuRnG/46Jwmnbig4LM5ALhcm8uLkSA776",
+    "role": "user"
+  }
+]

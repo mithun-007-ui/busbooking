@@ -1,0 +1,74 @@
+[
+  {
+    "id": "OFFER001",
+    "title": "First Journey Welcome Offer",
+    "code": "FIRST10",
+    "discountType": "percentage",
+    "discountValue": 10,
+    "minBookingAmount": 500,
+    "maxDiscount": 200,
+    "description": "Enjoy 10% off on your first bus ticket booking with Sakura Travels.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  },
+  {
+    "id": "OFFER002",
+    "title": "Sakura Special Savings",
+    "code": "SAKURA15",
+    "discountType": "percentage",
+    "discountValue": 15,
+    "minBookingAmount": 800,
+    "maxDiscount": 300,
+    "description": "Get 15% instant discount on selected intercity AC Sleeper and Seater buses.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  },
+  {
+    "id": "OFFER003",
+    "title": "Flat ₹100 Instant Off",
+    "code": "SAVE100",
+    "discountType": "fixed",
+    "discountValue": 100,
+    "minBookingAmount": 600,
+    "maxDiscount": 100,
+    "description": "Save a flat ₹100 on eligible bus bookings of ₹600 or more.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  },
+  {
+    "id": "OFFER004",
+    "title": "Weekend Getaway Deal",
+    "code": "WEEKEND20",
+    "discountType": "percentage",
+    "discountValue": 20,
+    "minBookingAmount": 1000,
+    "maxDiscount": 350,
+    "description": "Save 20% on weekend bus journeys above ₹1,000.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  },
+  {
+    "id": "OFFER005",
+    "title": "Long Route Saver",
+    "code": "TRAVEL200",
+    "discountType": "fixed",
+    "discountValue": 200,
+    "minBookingAmount": 1500,
+    "maxDiscount": 200,
+    "description": "Flat ₹200 discount on bookings above ₹1,500.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  },
+  {
+    "id": "OFFER006",
+    "title": "Festive Season Offer",
+    "code": "FESTIVE25",
+    "discountType": "percentage",
+    "discountValue": 25,
+    "minBookingAmount": 1200,
+    "maxDiscount": 400,
+    "description": "Celebrate with 25% off up to ₹400 on festive journeys.",
+    "expiryDate": "2027-03-31",
+    "status": "active"
+  }
+]

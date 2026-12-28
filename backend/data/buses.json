@@ -1,0 +1,445 @@
+[
+  {
+    "id": "BUS001",
+    "busNumber": "TN-38-AB-1001",
+    "busName": "Sakura Royal Sleeper",
+    "busType": "AC Sleeper",
+    "operator": "KPN Travels",
+    "routeId": "ROUTE001",
+    "departureTime": "21:30",
+    "arrivalTime": "06:00",
+    "duration": "8h 30m",
+    "price": 1150,
+    "totalSeats": 30,
+    "availableSeats": 18,
+    "amenities": [
+      "AC",
+      "WiFi",
+      "Charging Point",
+      "Blanket",
+      "Water Bottle"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Coimbatore",
+    "destination": "Chennai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS002",
+    "busNumber": "TN-38-CD-2045",
+    "busName": "Kovai Express Multi-Axle",
+    "busType": "Volvo Multi-Axle",
+    "operator": "SRS Travels",
+    "routeId": "ROUTE001",
+    "departureTime": "22:15",
+    "arrivalTime": "06:30",
+    "duration": "8h 15m",
+    "price": 1350,
+    "totalSeats": 40,
+    "availableSeats": 24,
+    "amenities": [
+      "AC",
+      "Charging Point",
+      "Reading Light",
+      "Live Tracking"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Coimbatore",
+    "destination": "Chennai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS003",
+    "busNumber": "TN-01-EF-3312",
+    "busName": "Chennai Night Rider",
+    "busType": "Non-AC Sleeper",
+    "operator": "Parveen Travels",
+    "routeId": "ROUTE001",
+    "departureTime": "20:45",
+    "arrivalTime": "05:30",
+    "duration": "8h 45m",
+    "price": 780,
+    "totalSeats": 30,
+    "availableSeats": 14,
+    "amenities": [
+      "Charging Point",
+      "Reading Light",
+      "Pillow"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Coimbatore",
+    "destination": "Chennai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS004",
+    "busNumber": "KA-01-GH-4420",
+    "busName": "Silicon Valley Flyer",
+    "busType": "AC Seater",
+    "operator": "IntrCity SmartBus",
+    "routeId": "ROUTE002",
+    "departureTime": "06:30",
+    "arrivalTime": "12:45",
+    "duration": "6h 15m",
+    "price": 690,
+    "totalSeats": 44,
+    "availableSeats": 29,
+    "amenities": [
+      "AC",
+      "WiFi",
+      "Charging Point",
+      "Water Bottle"
+    ],
+    "status": "active",
+    "seatCategory": "Seater",
+    "source": "Chennai",
+    "destination": "Bangalore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS005",
+    "busNumber": "TN-09-IJ-5518",
+    "busName": "Garden City Volvo",
+    "busType": "Volvo Multi-Axle",
+    "operator": "Orange Travels",
+    "routeId": "ROUTE002",
+    "departureTime": "23:00",
+    "arrivalTime": "05:15",
+    "duration": "6h 15m",
+    "price": 1050,
+    "totalSeats": 40,
+    "availableSeats": 21,
+    "amenities": [
+      "AC",
+      "Blanket",
+      "Charging Point",
+      "Live Tracking"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Chennai",
+    "destination": "Bangalore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS006",
+    "busNumber": "TN-37-KL-6102",
+    "busName": "Kongu Tech Cruiser",
+    "busType": "AC Sleeper",
+    "operator": "YBM Travels",
+    "routeId": "ROUTE003",
+    "departureTime": "22:30",
+    "arrivalTime": "05:15",
+    "duration": "6h 45m",
+    "price": 980,
+    "totalSeats": 30,
+    "availableSeats": 16,
+    "amenities": [
+      "AC",
+      "WiFi",
+      "Blanket",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Coimbatore",
+    "destination": "Bangalore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS007",
+    "busNumber": "TN-66-MN-7290",
+    "busName": "Nilgiri Day Coach",
+    "busType": "Semi Sleeper",
+    "operator": "Rathimeena Travels",
+    "routeId": "ROUTE003",
+    "departureTime": "07:30",
+    "arrivalTime": "14:15",
+    "duration": "6h 45m",
+    "price": 620,
+    "totalSeats": 40,
+    "availableSeats": 25,
+    "amenities": [
+      "Charging Point",
+      "Pushback Seat",
+      "Water Bottle"
+    ],
+    "status": "active",
+    "seatCategory": "Seater",
+    "source": "Coimbatore",
+    "destination": "Bangalore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS008",
+    "busNumber": "TN-58-OP-8304",
+    "busName": "Temple City Sleeper",
+    "busType": "AC Sleeper",
+    "operator": "VRL Travels",
+    "routeId": "ROUTE004",
+    "departureTime": "21:00",
+    "arrivalTime": "05:00",
+    "duration": "8h 00m",
+    "price": 1090,
+    "totalSeats": 30,
+    "availableSeats": 19,
+    "amenities": [
+      "AC",
+      "Blanket",
+      "Pillow",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Chennai",
+    "destination": "Madurai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS009",
+    "busNumber": "TN-59-QR-9115",
+    "busName": "Pandian Star Coach",
+    "busType": "Non-AC Sleeper",
+    "operator": "SETC",
+    "routeId": "ROUTE004",
+    "departureTime": "20:15",
+    "arrivalTime": "04:30",
+    "duration": "8h 15m",
+    "price": 720,
+    "totalSeats": 30,
+    "availableSeats": 12,
+    "amenities": [
+      "Reading Light",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Chennai",
+    "destination": "Madurai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS010",
+    "busNumber": "TN-30-ST-1420",
+    "busName": "Steel City Express",
+    "busType": "AC Seater",
+    "operator": "GreenLine Travels",
+    "routeId": "ROUTE005",
+    "departureTime": "08:00",
+    "arrivalTime": "14:00",
+    "duration": "6h 00m",
+    "price": 640,
+    "totalSeats": 44,
+    "availableSeats": 31,
+    "amenities": [
+      "AC",
+      "Charging Point",
+      "Water Bottle"
+    ],
+    "status": "active",
+    "seatCategory": "Seater",
+    "source": "Salem",
+    "destination": "Chennai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS011",
+    "busNumber": "TN-38-UV-2510",
+    "busName": "Vaigai Morning Liner",
+    "busType": "Semi Sleeper",
+    "operator": "KPN Travels",
+    "routeId": "ROUTE006",
+    "departureTime": "09:00",
+    "arrivalTime": "13:30",
+    "duration": "4h 30m",
+    "price": 480,
+    "totalSeats": 40,
+    "availableSeats": 27,
+    "amenities": [
+      "Pushback Seat",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Seater",
+    "source": "Coimbatore",
+    "destination": "Madurai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS012",
+    "busNumber": "KA-05-WX-3611",
+    "busName": "Namma Coimbatore Sleeper",
+    "busType": "AC Sleeper",
+    "operator": "SRS Travels",
+    "routeId": "ROUTE007",
+    "departureTime": "22:00",
+    "arrivalTime": "04:45",
+    "duration": "6h 45m",
+    "price": 990,
+    "totalSeats": 30,
+    "availableSeats": 15,
+    "amenities": [
+      "AC",
+      "WiFi",
+      "Blanket",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Bangalore",
+    "destination": "Coimbatore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS013",
+    "busNumber": "TN-02-YZ-4719",
+    "busName": "Coromandel Multi-Axle",
+    "busType": "Volvo Multi-Axle",
+    "operator": "IntrCity SmartBus",
+    "routeId": "ROUTE008",
+    "departureTime": "21:45",
+    "arrivalTime": "06:15",
+    "duration": "8h 30m",
+    "price": 1320,
+    "totalSeats": 40,
+    "availableSeats": 20,
+    "amenities": [
+      "AC",
+      "WiFi",
+      "Blanket",
+      "Live Tracking"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Chennai",
+    "destination": "Coimbatore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS014",
+    "busNumber": "TN-58-AA-5822",
+    "busName": "Meenakshi Night Coach",
+    "busType": "AC Sleeper",
+    "operator": "Parveen Travels",
+    "routeId": "ROUTE009",
+    "departureTime": "21:30",
+    "arrivalTime": "05:30",
+    "duration": "8h 00m",
+    "price": 1100,
+    "totalSeats": 30,
+    "availableSeats": 17,
+    "amenities": [
+      "AC",
+      "Blanket",
+      "Water Bottle",
+      "Charging Point"
+    ],
+    "status": "active",
+    "seatCategory": "Sleeper",
+    "source": "Madurai",
+    "destination": "Chennai",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  },
+  {
+    "id": "BUS015",
+    "busNumber": "TN-33-BB-6933",
+    "busName": "Cauvery Day Seater",
+    "busType": "AC Seater",
+    "operator": "Vikas Travels",
+    "routeId": "ROUTE010",
+    "departureTime": "07:00",
+    "arrivalTime": "12:15",
+    "duration": "5h 15m",
+    "price": 560,
+    "totalSeats": 44,
+    "availableSeats": 30,
+    "amenities": [
+      "AC",
+      "Charging Point",
+      "Reading Light"
+    ],
+    "status": "active",
+    "seatCategory": "Seater",
+    "source": "Erode",
+    "destination": "Bangalore",
+    "journeyDate": "2026-12-30",
+    "bookedSeats": [],
+    "ladiesSeats": [
+      "L4",
+      "U4"
+    ]
+  }
+]

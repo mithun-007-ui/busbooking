@@ -1,0 +1,244 @@
+[
+  {
+    "id": "ROUTE001",
+    "source": "Coimbatore",
+    "destination": "Chennai",
+    "distance": "505 km",
+    "estimatedDuration": "8h 30m",
+    "boardingPoints": [
+      "Gandhipuram",
+      "Ukkadam",
+      "Hop College",
+      "Neelambur"
+    ],
+    "droppingPoints": [
+      "Koyambedu",
+      "Guindy",
+      "Tambaram",
+      "Perungalathur"
+    ],
+    "status": "active",
+    "duration": "8h 30m",
+    "intermediateStops": [
+      "Coimbatore Bypass",
+      "Chennai Outer"
+    ]
+  },
+  {
+    "id": "ROUTE002",
+    "source": "Chennai",
+    "destination": "Bangalore",
+    "distance": "345 km",
+    "estimatedDuration": "6h 15m",
+    "boardingPoints": [
+      "Koyambedu",
+      "Porur",
+      "Poonamallee",
+      "Sriperumbudur"
+    ],
+    "droppingPoints": [
+      "Electronic City",
+      "Silk Board",
+      "Madiwala",
+      "Majestic"
+    ],
+    "status": "active",
+    "duration": "6h 15m",
+    "intermediateStops": [
+      "Chennai Bypass",
+      "Bangalore Outer"
+    ]
+  },
+  {
+    "id": "ROUTE003",
+    "source": "Coimbatore",
+    "destination": "Bangalore",
+    "distance": "365 km",
+    "estimatedDuration": "6h 45m",
+    "boardingPoints": [
+      "Gandhipuram",
+      "Omni Bus Stand",
+      "Avinashi",
+      "Perundurai"
+    ],
+    "droppingPoints": [
+      "Hosur",
+      "Electronic City",
+      "Silk Board",
+      "Madiwala"
+    ],
+    "status": "active",
+    "duration": "6h 45m",
+    "intermediateStops": [
+      "Coimbatore Bypass",
+      "Bangalore Outer"
+    ]
+  },
+  {
+    "id": "ROUTE004",
+    "source": "Chennai",
+    "destination": "Madurai",
+    "distance": "460 km",
+    "estimatedDuration": "8h 00m",
+    "boardingPoints": [
+      "Koyambedu",
+      "Guindy",
+      "Tambaram",
+      "Chengalpattu"
+    ],
+    "droppingPoints": [
+      "Mattuthavani",
+      "Periyar Bus Stand",
+      "Arapalayam"
+    ],
+    "status": "active",
+    "duration": "8h 00m",
+    "intermediateStops": [
+      "Chennai Bypass",
+      "Madurai Outer"
+    ]
+  },
+  {
+    "id": "ROUTE005",
+    "source": "Salem",
+    "destination": "Chennai",
+    "distance": "340 km",
+    "estimatedDuration": "6h 00m",
+    "boardingPoints": [
+      "Salem New Bus Stand",
+      "AVR Roundana",
+      "Attur"
+    ],
+    "droppingPoints": [
+      "Tambaram",
+      "Guindy",
+      "Koyambedu"
+    ],
+    "status": "active",
+    "duration": "6h 00m",
+    "intermediateStops": [
+      "Salem Bypass",
+      "Chennai Outer"
+    ]
+  },
+  {
+    "id": "ROUTE006",
+    "source": "Coimbatore",
+    "destination": "Madurai",
+    "distance": "215 km",
+    "estimatedDuration": "4h 30m",
+    "boardingPoints": [
+      "Ukkadam",
+      "Gandhipuram",
+      "Pollachi Road"
+    ],
+    "droppingPoints": [
+      "Arapalayam",
+      "Periyar Bus Stand",
+      "Mattuthavani"
+    ],
+    "status": "active",
+    "duration": "4h 30m",
+    "intermediateStops": [
+      "Coimbatore Bypass",
+      "Madurai Outer"
+    ]
+  },
+  {
+    "id": "ROUTE007",
+    "source": "Bangalore",
+    "destination": "Coimbatore",
+    "distance": "365 km",
+    "estimatedDuration": "6h 45m",
+    "boardingPoints": [
+      "Majestic",
+      "Madiwala",
+      "Silk Board",
+      "Electronic City"
+    ],
+    "droppingPoints": [
+      "Neelambur",
+      "Hop College",
+      "Gandhipuram"
+    ],
+    "status": "active",
+    "duration": "6h 45m",
+    "intermediateStops": [
+      "Bangalore Bypass",
+      "Coimbatore Outer"
+    ]
+  },
+  {
+    "id": "ROUTE008",
+    "source": "Chennai",
+    "destination": "Coimbatore",
+    "distance": "505 km",
+    "estimatedDuration": "8h 30m",
+    "boardingPoints": [
+      "Koyambedu",
+      "Guindy",
+      "Tambaram",
+      "Perungalathur"
+    ],
+    "droppingPoints": [
+      "Neelambur",
+      "Hop College",
+      "Gandhipuram",
+      "Ukkadam"
+    ],
+    "status": "active",
+    "duration": "8h 30m",
+    "intermediateStops": [
+      "Chennai Bypass",
+      "Coimbatore Outer"
+    ]
+  },
+  {
+    "id": "ROUTE009",
+    "source": "Madurai",
+    "destination": "Chennai",
+    "distance": "460 km",
+    "estimatedDuration": "8h 00m",
+    "boardingPoints": [
+      "Mattuthavani",
+      "Arapalayam",
+      "Melur"
+    ],
+    "droppingPoints": [
+      "Perungalathur",
+      "Tambaram",
+      "Guindy",
+      "Koyambedu"
+    ],
+    "status": "active",
+    "duration": "8h 00m",
+    "intermediateStops": [
+      "Madurai Bypass",
+      "Chennai Outer"
+    ]
+  },
+  {
+    "id": "ROUTE010",
+    "source": "Erode",
+    "destination": "Bangalore",
+    "distance": "265 km",
+    "estimatedDuration": "5h 15m",
+    "boardingPoints": [
+      "Erode Bus Stand",
+      "Chithode",
+      "Bhavani"
+    ],
+    "droppingPoints": [
+      "Electronic City",
+      "Silk Board",
+      "Madiwala",
+      "Majestic"
+    ],
+    "status": "active",
+    "duration": "5h 15m",
+    "intermediateStops": [
+      "Erode Bypass",
+      "Bangalore Outer"
+    ]
+  }
+]

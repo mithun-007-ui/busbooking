@@ -1,0 +1,38 @@
+export const STORAGE_KEYS = {
+  STOPS: 'sakura_stops',
+  SCHEDULES: 'sakura_schedules',
+  BOOKINGS: 'sakura_bookings',
+  USERS: 'sakura_users_list',
+  CURRENT_USER: 'sakura_current_user',
+  BOOKING_DRAFT: 'sakura_booking_draft',
+  NOTIFICATIONS: 'sakura_notifications',
+  SEARCH_PREF: 'sakura_search',
+};
+
+export function loadFromStorage(key, fallbackValue) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) {
+      return fallbackValue;
+    }
+    return JSON.parse(raw);
+  } catch {
+    return fallbackValue;
+  }
+}
+
+export function saveToStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore quota or restricted storage errors gracefully in frontend mode
+  }
+}
+
+export function removeFromStorage(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage removal errors
+  }
+}

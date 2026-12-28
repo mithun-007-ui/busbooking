@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* CarGarage Reference Color Palette */
+  --color-primary-pink: #e65313;
+  --color-button-pink: #e65313;
+  --color-hover-pink: #c8430b;
+  --color-deep-pink-accent: #e65313;
+  --color-soft-pink: #fff3ee;
+  --color-section-bg: #fafaf8;
+  --color-main-bg: #f8f5f0;
+  --color-white-surface: #ffffff;
+  --color-primary-text: #202020;
+  --color-secondary-text: #667085;
+  --color-border: #e2d8ce;
+  --color-focus-ring: #ffd9c8;
+
+  /* Supporting Semantic Variables */
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-error: #e40014;
+  --color-error-bg: #fef2f2;
+  --color-info: #2563eb;
+  --color-info-bg: #eff6ff;
+
+  /* Design System Component Aliases */
+  --color-sakura-pink: #ffd9c8;
+  --color-sakura-btn: #e65313;
+  --color-deep-sakura: #c8430b;
+  --color-dark-rose: #e65313;
+  --color-surface: #ffffff;
+  --color-background-pink: #f8f5f0;
+  --color-border-pink: #e2d8ce;
+  --color-main-text: #202020;
+  --color-success-green: #16a34a;
+  --color-warning-orange: #d97706;
+  --color-error-red: #e40014;
+  --color-booked-seat: #e2d8ce;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Instrument Sans', 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-main-bg);
+    color: var(--color-primary-text);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-deep-pink-accent);
+    outline-offset: 2px;
+  }
+
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  input:not([type='checkbox']):not([type='radio']):not(.dropdown-search-input):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-deep-pink-accent);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+  }
+
+  .dropdown-search-input:focus,
+  .dropdown-search-input:focus-visible {
+    outline: none !important;
+    border-color: #e65313 !important;
+    box-shadow: none !important;
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@layer utilities {
+  /* Tailwind v3 does not generate .rounded-DEFAULT automatically */
+  .rounded-DEFAULT {
+    border-radius: 10px;
+  }
+}
+
+@layer components {
+  .sakura-card {
+    @apply bg-surface border border-border-pink rounded-lg shadow-soft;
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  }
+
+  .sakura-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(32, 32, 32, 0.08);
+    border-color: #d6c8ba;
+  }
+
+  /* Primary buttons & CTA links */
+  .bg-sakura-btn {
+    border-radius: 10px;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      transform 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .bg-sakura-btn:hover:not(:disabled) {
+    background-color: var(--color-hover-pink);
+    color: var(--color-white-surface);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(230, 83, 19, 0.28);
+  }
+
+  .bg-sakura-btn:active:not(:disabled) {
+    background-color: var(--color-hover-pink);
+    color: var(--color-white-surface);
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(230, 83, 19, 0.22);
+  }
+
+  .bg-sakura-btn:disabled {
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Secondary / outline buttons and link buttons */
+  button.border:not(.bg-sakura-btn):not(.rounded-full):not(:disabled),
+  a.border:not(.bg-sakura-btn):not(.rounded-full) {
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  button.border:not(.bg-sakura-btn):not(.rounded-full):hover:not(:disabled),
+  a.border:not(.bg-sakura-btn):not(.rounded-full):hover {
+    border-color: #c9b9aa;
+    box-shadow: 0 2px 8px rgba(32, 32, 32, 0.06);
+  }
+
+  /* Small icon buttons */
+  button[aria-label].rounded-DEFAULT {
+    border-radius: 8px;
+  }
+
+  /* Header navigation links underline hover effect */
+  header nav a {
+    position: relative;
+    transition: color 220ms ease;
+  }
+
+  header nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: var(--color-deep-pink-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms ease;
+  }
+
+  header nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  header nav a.border-b-2::after {
+    display: none;
+  }
+
+  /* Subtle lift on interactive content cards */
+  article.rounded-lg.border,
+  button.rounded-lg.border.bg-surface {
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  }
+
+  article.rounded-lg.border:hover,
+  button.rounded-lg.border.bg-surface:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(32, 32, 32, 0.08);
+  }
+
+  .sakura-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Subtle scrollbar for compact dropdown lists */
+  .dropdown-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d6cfc8 transparent;
+  }
+
+  .dropdown-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .dropdown-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .dropdown-scroll::-webkit-scrollbar-thumb {
+    background-color: #d6cfc8;
+    border-radius: 9999px;
+  }
+
+  .dropdown-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #b8afa6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bg-sakura-btn:hover:not(:disabled),
+  .sakura-card:hover,
+  article.rounded-lg.border:hover,
+  button.rounded-lg.border.bg-surface:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(360px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 2.2s ease-out forwards;
+}
+
+@keyframes sakuraConfettiFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sakuraPopupEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sakuraCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sakuraRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-sakura-confetti {
+  animation-name: sakuraConfettiFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-sakura-popup {
+  animation: sakuraPopupEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sakura-check {
+  animation: sakuraCheckPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-sakura-ring {
+  animation: sakuraRingPulse 1.5s ease-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
