@@ -55,5 +55,5 @@ app.use('/api/offers', offerRoutes);
 
 // Start Express server
 app.listen(PORT, function () {
-  console.log('Sakura Travels backend server is running on port ' + PORT);
+  console.log('Backend is running on ' + PORT);
 });
