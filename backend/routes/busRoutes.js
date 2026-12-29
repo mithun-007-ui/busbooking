@@ -14,9 +14,5 @@ const router = express.Router();
 router.get('/', getAllBuses);
 router.get('/:id', getBusById);
 
-// Protected bus management routes
-router.post('/', authMiddleware, createBus);
-router.put('/:id', authMiddleware, updateBus);
-router.delete('/:id', authMiddleware, deleteBus);
 
-module.exports = router;
+module.exports = router; // used to export router

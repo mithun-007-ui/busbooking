@@ -2,7 +2,7 @@ const { readJsonFile, writeJsonFile } = require('../services/jsonStorage');
 
 const ROUTES_FILE = 'routes.json';
 
-// Generate a unique route ID like ROUTE001, ROUTE002, etc.
+// it is used to generate a unique route ID like ROUTE001, ROUTE002, etc.
 function generateRouteId(routes) {
   let nextNumber = routes.length + 1;
   let newId = 'ROUTE' + String(nextNumber).padStart(3, '0');

@@ -21,18 +21,19 @@ export function loadFromStorage(key, fallbackValue) {
   }
 }
 
-export function saveToStorage(key, value) {
+export function saveToStorage(key, value) { // it is used to store the values
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Ignore quota or restricted storage errors gracefully in frontend mode
+    // it ignores quota is full
   }
 }
 
-export function removeFromStorage(key) {
+export function removeFromStorage(key) { // it will remove the the stored data from the data
   try {
     window.localStorage.removeItem(key);
   } catch {
     // Ignore storage removal errors
   }
 }
+

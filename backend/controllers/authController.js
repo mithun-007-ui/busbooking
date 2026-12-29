@@ -1,6 +1,6 @@
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { readJsonFile, writeJsonFile } = require('../services/jsonStorage');
+const bcrypt = require('bcryptjs'); // it is used to hash the password
+const jwt = require('jsonwebtoken') // it is used to generate the token;
+const { readJsonFile, writeJsonFile } = require('../services/jsonStorage'); // it is used to read and write the json user info
 
 const USERS_FILE = 'users.json';
 
@@ -15,19 +15,19 @@ function createSafeUser(user) {
   };
 }
 
-// Validate basic email format
+// to check email format
 function isValidEmail(email) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailPattern.test(email);
 }
 
-// Validate 10-digit mobile number
+// to check mobile number
 function isValidMobile(mobile) {
   const mobilePattern = /^\d{10}$/;
   return mobilePattern.test(mobile);
 }
 
-// Generate a unique user ID like USER001, USER002, etc.
+// Generate a unique user ID in json
 function generateUserId(users) {
   let nextNumber = users.length + 1;
   let newId = 'USER' + String(nextNumber).padStart(3, '0');
@@ -40,7 +40,7 @@ function generateUserId(users) {
   return newId;
 }
 
-// POST /api/auth/register
+// it is used to register the users 
 async function registerUser(req, res) {
   try {
     const name = req.body.name ? String(req.body.name).trim() : '';
@@ -48,7 +48,7 @@ async function registerUser(req, res) {
     const mobile = req.body.mobile ? String(req.body.mobile).trim() : '';
     const password = req.body.password ? String(req.body.password) : '';
 
-    // Check required fields
+    // check required fields
     if (!name || !email || !mobile || !password) {
       return res.status(400).json({
         success: false,
@@ -72,7 +72,7 @@ async function registerUser(req, res) {
 
     const users = readJsonFile(USERS_FILE);
 
-    // Prevent duplicate email registration
+    // it is used prevent duplicate email registration
     const existingUser = users.find(function (user) {
       return user.email.toLowerCase() === email;
     });
@@ -84,7 +84,7 @@ async function registerUser(req, res) {
       });
     }
 
-    // Hash the password before saving
+    // used to hash the password before saving
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = {
@@ -104,7 +104,7 @@ async function registerUser(req, res) {
         success: false,
         message: 'Failed to save user data.',
       });
-    }
+    } // used to print the error msg
 
     return res.status(201).json({
       success: true,
@@ -119,7 +119,7 @@ async function registerUser(req, res) {
   }
 }
 
-// POST /api/auth/login
+// it the login logic
 async function loginUser(req, res) {
   try {
     const email = req.body.email ? String(req.body.email).trim().toLowerCase() : '';
@@ -151,7 +151,7 @@ async function loginUser(req, res) {
       });
     }
 
-    // Compare entered password with stored bcrypt hash
+    // used to compare entered password
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       return res.status(401).json({
@@ -208,88 +208,11 @@ function getCurrentUser(req, res) {
   }
 }
 
-// PUT /api/auth/profile (protected)
-function updateProfile(req, res) {
-  try {
-    const name = req.body.name !== undefined ? String(req.body.name).trim() : undefined;
-    const mobile = req.body.mobile !== undefined ? String(req.body.mobile).trim() : undefined;
 
-    if (
-      req.body.email !== undefined ||
-      req.body.password !== undefined ||
-      req.body.role !== undefined
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: 'Email, password, and role cannot be changed through this endpoint.',
-      });
-    }
-
-    if (name === undefined && mobile === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: 'Please provide name or mobile to update.',
-      });
-    }
-
-    if (name !== undefined && !name) {
-      return res.status(400).json({
-        success: false,
-        message: 'Name cannot be empty.',
-      });
-    }
-
-    if (mobile !== undefined && !isValidMobile(mobile)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Mobile number must be 10 digits.',
-      });
-    }
-
-    const users = readJsonFile(USERS_FILE);
-    const userIndex = users.findIndex(function (item) {
-      return item.id === req.user.id;
-    });
-
-    if (userIndex === -1) {
-      return res.status(404).json({
-        success: false,
-        message: 'User not found.',
-      });
-    }
-
-    if (name !== undefined) {
-      users[userIndex].name = name;
-    }
-
-    if (mobile !== undefined) {
-      users[userIndex].mobile = mobile;
-    }
-
-    const saved = writeJsonFile(USERS_FILE, users);
-    if (!saved) {
-      return res.status(500).json({
-        success: false,
-        message: 'Failed to update profile.',
-      });
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: 'Profile updated successfully',
-      user: createSafeUser(users[userIndex]),
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: 'Failed to update profile.',
-    });
-  }
-}
 
 module.exports = {
   registerUser,
   loginUser,
-  getCurrentUser,
-  updateProfile,
+  getCurrentUser
+
 };

@@ -1,22 +1,13 @@
 const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
+// const authMiddleware = require('../middleware/authMiddleware');
 const {
   getAllRoutes,
-  getRouteById,
-  createRoute,
-  updateRoute,
-  deleteRoute,
+  getRouteById
 } = require('../controllers/routeController');
 
 const router = express.Router();
 
 // Public route endpoints
-router.get('/', getAllRoutes);
+router.get('/', getAllRoutes); // it used the get the all routes
 router.get('/:id', getRouteById);
-
-// Protected route management endpoints
-router.post('/', authMiddleware, createRoute);
-router.put('/:id', authMiddleware, updateRoute);
-router.delete('/:id', authMiddleware, deleteRoute);
-
 module.exports = router;
