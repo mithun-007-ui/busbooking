@@ -18,16 +18,31 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'http://localhost:5173',
   'https://busbooking-ochre.vercel.app',
+  'https://busbooking-n0memdaye-mithun-007-uis-projects.vercel.app',
 ];
 
-if (process.env.FRONTEND_URL && !allowedOrigins.includes(process.env.FRONTEND_URL)) {
-  allowedOrigins.push(process.env.FRONTEND_URL);
+if (process.env.FRONTEND_URL) {
+  process.env.FRONTEND_URL.split(',').forEach(function (url) {
+    const cleanUrl = url.trim();
+    if (cleanUrl && !allowedOrigins.includes(cleanUrl)) {
+      allowedOrigins.push(cleanUrl);
+    }
+  });
+}
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  // Also allow Vercel preview deployments for this project
+  if (origin.startsWith('https://busbooking-') && origin.endsWith('.vercel.app')) {
+    return true;
+  }
+  return false;
 }
 
 const corsOptions = {
   origin: function (origin, callback) {
-    // Allow requests without Origin (Postman/curl) or from allowed frontend URLs
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (isAllowedOrigin(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
