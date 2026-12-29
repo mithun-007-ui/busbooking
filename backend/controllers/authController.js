@@ -210,9 +210,88 @@ function getCurrentUser(req, res) {
 
 
 
+// PUT /api/auth/profile (protected)
+function updateProfile(req, res) {
+  try {
+    const name = req.body.name !== undefined ? String(req.body.name).trim() : undefined;
+    const mobile = req.body.mobile !== undefined ? String(req.body.mobile).trim() : undefined;
+
+    if (
+      req.body.email !== undefined ||
+      req.body.password !== undefined ||
+      req.body.role !== undefined
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Email, password, and role cannot be changed through this endpoint.',
+      });
+    }
+
+    if (name === undefined && mobile === undefined) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide name or mobile to update.',
+      });
+    }
+
+    if (name !== undefined && !name) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name cannot be empty.',
+      });
+    }
+
+    if (mobile !== undefined && !isValidMobile(mobile)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Mobile number must be 10 digits.',
+      });
+    }
+
+    const users = readJsonFile(USERS_FILE);
+    const userIndex = users.findIndex(function (item) {
+      return item.id === req.user.id;
+    });
+
+    if (userIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found.',
+      });
+    }
+
+    if (name !== undefined) {
+      users[userIndex].name = name;
+    }
+
+    if (mobile !== undefined) {
+      users[userIndex].mobile = mobile;
+    }
+
+    const saved = writeJsonFile(USERS_FILE, users);
+    if (!saved) {
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to update profile.',
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'Profile updated successfully',
+      user: createSafeUser(users[userIndex]),
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to update profile.',
+    });
+  }
+}
+
 module.exports = {
   registerUser,
   loginUser,
-  getCurrentUser
-
+  getCurrentUser,
+  updateProfile,
 };

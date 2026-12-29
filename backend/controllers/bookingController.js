@@ -1,5 +1,4 @@
 const { readJsonFile, writeJsonFile } = require('../services/jsonStorage');
-const { evaluateCoupon } = require('./offerController');
 
 const BOOKINGS_FILE = 'bookings.json';
 const BUSES_FILE = 'buses.json';
@@ -132,14 +131,33 @@ function createBooking(req, res) {
     let couponDiscount = 0;
 
     if (couponCode) {
-      const couponResult = evaluateCoupon(couponCode, baseAmount);
-      if (!couponResult.valid) {
+      const offers = readJsonFile('offers.json');
+      const offer = offers.find(function (item) {
+        return String(item.code || '').toUpperCase() === couponCode.toUpperCase();
+      });
+      if (!offer || (offer.status || 'active').toLowerCase() !== 'active') {
         return res.status(400).json({
           success: false,
-          message: couponResult.message,
+          message: 'Invalid or inactive coupon code.',
         });
       }
-      couponDiscount = couponResult.discountAmount;
+      if (baseAmount < Number(offer.minBookingAmount || 0)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Minimum booking amount not met for this coupon.',
+        });
+      }
+      if (offer.discountType === 'percentage' || offer.discountType === 'percent') {
+        couponDiscount = Math.round((baseAmount * Number(offer.discountValue || 0)) / 100);
+        if (offer.maxDiscount && couponDiscount > Number(offer.maxDiscount)) {
+          couponDiscount = Number(offer.maxDiscount);
+        }
+      } else {
+        couponDiscount = Number(offer.discountValue || 0);
+      }
+      if (couponDiscount > baseAmount) {
+        couponDiscount = baseAmount;
+      }
     }
 
     const totalAmount = Math.max(0, baseAmount - couponDiscount);
@@ -231,7 +249,111 @@ function getMyBookings(req, res) {
 
 
 
+// GET /api/bookings/:id (Owner only)
+function getBookingById(req, res) {
+  try {
+    const bookings = readJsonFile(BOOKINGS_FILE);
+    const booking = bookings.find(function (b) {
+      return b.id === req.params.id;
+    });
+
+    if (!booking) {
+      return res.status(404).json({
+        success: false,
+        message: 'Booking not found.',
+      });
+    }
+
+    if (booking.userId !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access denied. You can only view your own bookings.',
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      booking: booking,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to retrieve booking details.',
+    });
+  }
+}
+
+// PUT /api/bookings/:id/cancel (Owner only)
+function cancelBooking(req, res) {
+  try {
+    const bookings = readJsonFile(BOOKINGS_FILE);
+    const bookingIndex = bookings.findIndex(function (b) {
+      return b.id === req.params.id;
+    });
+
+    if (bookingIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        message: 'Booking not found.',
+      });
+    }
+
+    const booking = bookings[bookingIndex];
+
+    if (booking.userId !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access denied. You can only cancel your own bookings.',
+      });
+    }
+
+    if (booking.status === 'Cancelled') {
+      return res.status(400).json({
+        success: false,
+        message: 'This booking is already cancelled.',
+      });
+    }
+
+    bookings[bookingIndex].status = 'Cancelled';
+    bookings[bookingIndex].cancelledDate = new Date().toISOString().slice(0, 10);
+
+    // Release cancelled seats back to the bus
+    const buses = readJsonFile(BUSES_FILE);
+    const busIndex = buses.findIndex(function (b) {
+      return b.id === booking.busId;
+    });
+
+    if (busIndex !== -1) {
+      const seatsToRelease = booking.selectedSeats || [];
+      const remainingBooked = (buses[busIndex].bookedSeats || []).filter(function (seatCode) {
+        return !seatsToRelease.includes(seatCode);
+      });
+      buses[busIndex].bookedSeats = remainingBooked;
+      buses[busIndex].availableSeats = Math.min(
+        Number(buses[busIndex].totalSeats),
+        Number(buses[busIndex].availableSeats) + seatsToRelease.length
+      );
+      writeJsonFile(BUSES_FILE, buses);
+    }
+
+    writeJsonFile(BOOKINGS_FILE, bookings);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Booking cancelled and seats released successfully',
+      booking: bookings[bookingIndex],
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Server error while cancelling booking.',
+    });
+  }
+}
+
 module.exports = {
   createBooking,
-  getMyBookings
+  getMyBookings,
+  getBookingById,
+  cancelBooking,
 };
