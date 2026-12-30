@@ -12,7 +12,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5173';
 
-// Enable CORS for the React frontend
+// it is used to enable CORS
 app.use(
   cors({
     origin: FRONTEND_URL,
@@ -31,7 +31,7 @@ app.get('/', function (req, res) {
   });
 });
 
-// Health-check endpoint
+// api Health-check
 app.get('/api/health', function (req, res) {
   res.json({
     success: true,
@@ -46,7 +46,6 @@ app.use('/api/routes', routeRoutes);
 app.use('/api/stops', stopRoutes);
 app.use('/api/bookings', bookingRoutes);
 
-// it is used to check start Express server
 app.listen(PORT, function () { // used to start the server
   console.log('Backend is running on ' + PORT);
 });

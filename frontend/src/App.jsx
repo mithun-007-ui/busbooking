@@ -34,7 +34,7 @@ import ProfilePage from './pages/ProfilePage';
 import RefundStatusPage from './pages/RefundStatusPage';
 import RegisterPage from './pages/RegisterPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
-import RetryPaymentPage from './pages/RetryPaymentPage';
+// import RetryPaymentPage from './pages/RetryPaymentPage';
 import SearchResultsPage from './pages/SearchResultsPage';
 import SeatSelectionPage from './pages/SeatSelectionPage';
 import SupportPage from './pages/SupportPage';
@@ -88,7 +88,6 @@ function App() {
                   element={<PaymentSuccessfulPage />}
                 />
                 <Route path={ROUTES.PAYMENT_FAILED} element={<PaymentFailedPage />} />
-                <Route path={ROUTES.RETRY_PAYMENT} element={<RetryPaymentPage />} />
               </Route>
 
               {/* Public & Protected MainLayout Routes */}

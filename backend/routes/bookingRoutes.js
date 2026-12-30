@@ -3,8 +3,6 @@ const authMiddleware = require('../middleware/authMiddleware'); // it check the 
 const {
   createBooking,
   getMyBookings,
-  getBookingById,
-  cancelBooking,
 } = require('../controllers/bookingController');
 
 const router = express.Router();
@@ -12,7 +10,5 @@ const router = express.Router();
 // All booking routes require authentication
 router.post('/', authMiddleware, createBooking);
 router.get('/', authMiddleware, getMyBookings);
-router.get('/:id', authMiddleware, getBookingById);
-router.put('/:id/cancel', authMiddleware, cancelBooking);
 
 module.exports = router;

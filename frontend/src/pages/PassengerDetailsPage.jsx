@@ -42,13 +42,13 @@ function PassengerDetailsPage() {
 
   const [mobileNumber, setMobileNumber] = useState(
     (bookingDraft.contactInfo && bookingDraft.contactInfo.phone) ||
-      (currentUser && currentUser.phone) ||
-      ''
+    (currentUser && currentUser.phone) ||
+    ''
   );
   const [emailAddress, setEmailAddress] = useState(
     (bookingDraft.contactInfo && bookingDraft.contactInfo.email) ||
-      (currentUser && currentUser.email) ||
-      ''
+    (currentUser && currentUser.email) ||
+    ''
   );
 
   const [errors, setErrors] = useState({});

@@ -19,7 +19,7 @@ import {
 const POPULAR_CARDS = [
   {
     title: 'Mumbai to Pune',
-    meta: '3h 30m • 58 daily buses',
+    meta: '3h 30m',
     price: 480,
     from: 'Mumbai — Borivali East',
     to: 'Pune — Wakad Flyover',
@@ -28,7 +28,7 @@ const POPULAR_CARDS = [
   },
   {
     title: 'Bengaluru to Hyderabad',
-    meta: '8h 45m • 42 daily buses',
+    meta: '8h 45m',
     price: 890,
     from: 'Bengaluru — Majestic',
     to: 'Hyderabad — Miyapur',
@@ -37,7 +37,7 @@ const POPULAR_CARDS = [
   },
   {
     title: 'Delhi to Jaipur',
-    meta: '5h 15m • 36 daily buses',
+    meta: '5h 15m',
     price: 620,
     from: 'Delhi — Kashmere Gate',
     to: 'Jaipur — Sindhi Camp',
@@ -46,7 +46,7 @@ const POPULAR_CARDS = [
   },
   {
     title: 'Chennai to Pondicherry',
-    meta: '3h 40m • 29 daily buses',
+    meta: '3h 40m',
     price: 420,
     from: 'Chennai — Koyambedu',
     to: 'Pondicherry — Main Stand',
